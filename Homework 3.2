@@ -1,0 +1,89 @@
+//#670610787 Suphavej Muenhong
+public class Patient {
+       private int id;        // patient's ID
+       private String name;   // patient's full name
+       private int birthYear; // patient's year of birth (CE)
+       private double height; // patient's height in centimeters
+       private double weight; // patient's weight in kilograms
+       private String bloodGroup;// A B O AB
+       private String phoneNumber;// Thai's phone numbers
+
+    private boolean validateNameLength(String name){
+        return (name.length() <= 30);// name length must be less than 30 characters
+    }
+
+    public Patient(int id, String name, int birthYear, double height, double weight) {
+        this.id = id;
+        this.name = "Unknown";
+        if(birthYear <= 2026)// this year is 2026
+            this.birthYear = birthYear;
+        else
+            this.birthYear = 2000;
+        if(30 <= height && height <= 300)//Thai height range 30-300 cm
+            this.height = height;
+        else
+            this.height = 160;// avg Thai height
+        if(0.5 <= weight && weight <= 500) // Thai weight range 0.5-500 kg
+            this.weight = weight;
+        else
+            this.weight = 60; // avg Thai weight
+
+        this.bloodGroup = "Unknown";
+        this.phoneNumber = "Unknown";
+    }
+    // Constructor แบบ 7 พารามิเตอร์ (เพิ่มใหม่ ใช้ Constructor Chaining)
+    public Patient(int id, String name, int birthYear, double height, double weight, String bloodGroup, String phoneNumber) {
+        this(id, name, birthYear, height, weight); // เรียกใช้ constructor แบบ 5 ตัวข้างบน
+
+        // ตรวจสอบกรุ๊ปเลือดเบื้องต้น (A, B, AB, O)
+        if (bloodGroup != null && (bloodGroup.equalsIgnoreCase("A") || bloodGroup.equalsIgnoreCase("B") ||
+                bloodGroup.equalsIgnoreCase("AB") || bloodGroup.equalsIgnoreCase("O"))) {
+            this.bloodGroup = bloodGroup.toUpperCase();
+        } else {
+            this.bloodGroup = "Unknown";
+        }
+
+        // กำหนดเบอร์โทรศัพท์
+        if (phoneNumber != null && !phoneNumber.isEmpty()) {
+            this.phoneNumber = phoneNumber;
+        } else {
+            this.phoneNumber = "Unknown";
+        }
+    }
+    public Patient() {
+        // if nothing is provided ,id =999,"Unknown" , 2026, 160, 60
+        this(999,"Unknown",2026,160,60);
+    }
+    public int getId() {return id;}
+    public String getName() {return name;}
+    public int getBirthYear() {return birthYear;}
+    public double getHeight() {return height;}
+    public double getWeight() {return weight;}
+    public String getBloodGroup() {return bloodGroup;}
+    public String getPhoneNumber() {return phoneNumber;}
+
+    public double getAge(int currentYear){
+        //verify currentYear
+        if (currentYear > 2000) // assumption is that the system is used after 2000
+            return currentYear - birthYear;
+        else
+            return -1;// -1 is for the birthYear that out of range
+
+    }
+    public double getBMI() {
+        double heightInMeters = height / 100.0; // แปลง cm เป็น m
+        return weight / (heightInMeters * heightInMeters);
+    }
+
+    public String getDetails(int currentYear) {
+        return "Patient Name: " + name + "\n" +
+                "Patient Age: " + getAge(currentYear) + "\n" +
+                "Patient Height (cm): " + height + "\n" +
+                "Patient Weight (kg): " + weight + "\n" +
+                "Blood Group: " + bloodGroup + "\n" +
+                "Phone Number: " + phoneNumber + "\n" +
+                String.format("Patient BMI: %.2f", getBMI());
+    }
+}
+
+
